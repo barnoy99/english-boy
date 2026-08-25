@@ -1,5 +1,7 @@
 # English Boy ⚔️
 
+**▶ https://barnoy99.github.io/english-boy/**
+
 An English **speaking** app for a Hebrew-speaking ten-year-old, built so that the English he practises on a screen is the English you hear at the dinner table that evening.
 
 He already has [Word Missile](../English%20Vocabulary%20Game/README.md) for Hebrew↔English vocabulary. This app does the thing that one doesn't: **whole sentences he would really say in this house**, taught as reusable patterns rather than memorised strings, with a daily push to say three of them out loud to an actual person.
@@ -81,7 +83,11 @@ Long-press the faint `·` in the top corner for 0.8s.
 
 **Cross-device sync** shares the Le-Francais-au-Quotidien Firebase project, at `progress/englishBoy` — a sibling of that app's `progress/user1` and of Abigail's `progress/abigailEnglish`. Its rules already open that subtree, so no console change was needed and no app can reach another's data.
 
-localStorage stays the source of truth; Firebase is only a courier. The remote copy is **merged** in, never assigned over the top. Per-item progress goes to whichever device practised that item more; trophies take the maximum; the streak follows the later day; today's mission merges if it is the same day and is replaced if the other device has moved on; settings and the profile follow the more recently touched device.
+localStorage stays the source of truth; Firebase is only a courier. The remote copy is **merged** in, never assigned over the top. Per-item progress goes to whichever device practised that item more; trophies take the maximum; the streak follows the later day; today's mission merges if it is the same day, is replaced if the other device has moved on, and is adopted wholesale if he has already started it elsewhere but not here.
+
+**Settings carry their own timestamp, and this matters.** They used to merge on `updatedAt` — but `updatedAt` moves on every save, including the save that booting triggers when it generates the day's mission, before the pull has landed. A brand new phone therefore always looked "newer" than a tablet a month into use, and the parent's settings and the profile — his friend's name, which a dozen sentences are built from — silently never came down. `settingsAt` moves only when a setting actually changes; a device that has never had one touched has no opinion and accepts the other side.
+
+**Writes are flushed when the app goes away** (`visibilitychange` to hidden, and `pagehide`), because a phone locked the instant a battle ends can be frozen before the debounced write fires — and that battle would then exist on one device only. A failed first pull also used to disable writing for the rest of the session, so losing wifi once meant no sync until a restart; it now retries when the network returns.
 
 **A page served from localhost never syncs**, so a dev build cannot hand him a thousand trophies that the max-wins merge would then make permanent. The parent panel shows 🛠️ when that is why sync is off.
 
