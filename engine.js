@@ -40,7 +40,14 @@ const Engine = (function () {
       lastDay: null,
       mission: null,  // { day, ids:[sid], said:[sid], done:[sid] }
       mic: true,
-      goal: 12        // questions per battle
+      goal: 12,       // questions per battle
+      /* Settings and the profile are the parent's, so the most recently
+         CHANGED copy should win. `updatedAt` cannot answer that: every answer
+         he gives bumps it, and merely opening the app on a new device bumps it
+         too (creating the day's mission saves) — which made a fresh install
+         look newer than the tablet that had been in use for a month, and the
+         friend's name never came down. This moves only when a setting does. */
+      settingsAt: 0
     };
   }
 
@@ -463,7 +470,7 @@ const Engine = (function () {
   }
 
   function setMain(id) {
-    if (charOpen(id)) { s.main = id; save(); }
+    if (charOpen(id)) { s.main = id; touchSettings(); save(); }
   }
 
   function resetTrophies() {
@@ -569,16 +576,29 @@ const Engine = (function () {
     if (r.mission && (!s.mission || r.mission.day > s.mission.day)) {
       s.mission = r.mission;
     } else if (r.mission && s.mission && r.mission.day === s.mission.day) {
+      /* Opening the app on a second device generates that device's own three
+         sentences for today. If he has not started them here, the ones he is
+         already part-way through elsewhere are the real mission. */
+      if (!s.mission.said.length && !s.mission.done.length && r.mission.ids) {
+        s.mission.ids = r.mission.ids.slice();
+      }
       s.mission.said = union(s.mission.said, r.mission.said);
       s.mission.done = union(s.mission.done, r.mission.done);
     }
 
-    // preferences and the profile belong to the parent, so the newer one wins
-    if ((r.updatedAt || 0) > (s.updatedAt || 0)) {
+    /* Preferences and the profile belong to the parent, so the copy that was
+       most recently CHANGED wins — not the copy most recently saved. A device
+       that has never had a setting touched (settingsAt 0) has no opinion and
+       always accepts the other one. `updatedAt` is the fallback for a record
+       written before this field existed. */
+    const theirSettings = r.settingsAt || r.updatedAt || 0;
+    const mySettings = s.settingsAt || 0;
+    if (theirSettings > mySettings) {
       if (r.mic !== undefined) s.mic = r.mic;
       if (r.goal !== undefined) s.goal = r.goal;
       if (r.profile) s.profile = Object.assign({}, PROFILE, r.profile);
       if (r.main && CHARS.find(c => c.id === r.main)) s.main = r.main;
+      s.settingsAt = theirSettings;
     }
     if (!charOpen(s.main)) s.main = 'zap';
     save();
@@ -604,6 +624,8 @@ const Engine = (function () {
     }).sort((a, b) => a.score - b.score);
   }
 
+  function touchSettings() { s.settingsAt = Date.now(); }
+
   function setPack(id, on) {
     const rmOn = s.packsOn.indexOf(id), rmOff = s.packsOff.indexOf(id);
     if (rmOn >= 0) s.packsOn.splice(rmOn, 1);
@@ -613,6 +635,7 @@ const Engine = (function () {
     const naturallyOpen = (p && p.start) || (roadR && trophies() >= roadR.at);
     if (on && !naturallyOpen) s.packsOn.push(id);
     if (!on && naturallyOpen) s.packsOff.push(id);
+    touchSettings();
     save();
   }
 
@@ -620,12 +643,14 @@ const Engine = (function () {
     v = String(v || '').trim();
     if (!v) return;
     s.profile[k] = v;
+    touchSettings();
     save();
   }
 
   function set(k, v) {
     if (k === 'mic') s.mic = !!v;
     if (k === 'goal') s.goal = Math.max(6, Math.min(20, v | 0));
+    touchSettings();
     save();
   }
 
