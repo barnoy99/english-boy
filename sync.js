@@ -52,9 +52,24 @@ const Sync = (function () {
     pull();
 
     /* Coming back to the app is exactly when another device may have moved
-       on. Mid-battle is left alone so nothing shifts under his feet. */
+       on. Mid-battle is left alone so nothing shifts under his feet.
+
+       Leaving is just as important: a phone that gets locked the moment a
+       battle ends can be frozen before the debounced write has fired, and
+       that battle would then only exist on this device. Going hidden flushes
+       the pending write immediately. */
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && !Engine.inBattle) pull();
+      if (document.hidden) push(true);
+      else if (!Engine.inBattle) pull();
+    });
+    window.addEventListener('pagehide', function () { push(true); });
+
+    /* A first pull that failed leaves `ready` false, which would silently
+       disable writing for the whole session — so a phone that loses wifi in
+       the playground would never sync again until it was restarted. Retry
+       whenever the network comes back. */
+    window.addEventListener('online', function () {
+      if (!ready || status === 'local') pull();
     });
     return true;
   }

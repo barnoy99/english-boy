@@ -93,6 +93,12 @@
 
     $('mode-say').classList.toggle('off', !Engine.micOk);
     $('no-voice').classList.toggle('hidden', Voice.hasVoice());
+
+    /* A quiet cloud in the corner is the only sign he needs that the tablet
+       and the phone are the same save. It appears only once a round trip has
+       actually succeeded — never on hope. */
+    $('stat-sync').classList.toggle('hidden',
+      typeof Sync === 'undefined' || Sync.status !== 'synced');
   }
 
   /* ---------- a battle ---------- */
