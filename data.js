@@ -30,7 +30,7 @@
 */
 
 const PROFILE = {
-  name:    'יהונתן',
+  name:    'יונתן',
   friend:  'Raz',
   sister1: 'Abigail',
   sister2: 'Eliya',
