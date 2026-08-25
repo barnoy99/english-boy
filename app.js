@@ -139,23 +139,39 @@
     nextQuestion();
   }
 
-  /* Waits for the sentence to finish being spoken before moving on. Advancing
-     on a fixed timer cut the sentence in half and the next question then
-     talked over what was left. The timeout is a backstop for a speech engine
-     that never reports the end. */
-  function speakThen(text, fn) {
-    let done = false;
-    const go = () => { if (!done) { done = true; fn(); } };
-    Voice.speak(text, { rate: 0.85, onend: () => setTimeout(go, 500) });
-    setTimeout(go, 4200);
+  /* What happens once a question is answered. Nothing moves on by itself any
+     more: he decides when to go on, and until he does he can hear the sentence
+     as many times as he likes, at speed or slowed right down. Repetition is
+     the point of the app — the old behaviour spoke the sentence once and took
+     it away, which is the opposite of practice. */
+  function replayBar(text, note) {
+    const foot = $('play-foot');
+    foot.innerHTML = '';
+    if (note) foot.appendChild(el('div', 'pay', note));
+
+    const again = el('button', 'replay');
+    again.appendChild(el('span', null, '🔊'));
+    again.appendChild(el('span', null, 'שוב'));
+    again.onclick = () => { Voice.sfx.pop(); Voice.speak(text, { rate: 0.85 }); };
+
+    const slow = el('button', 'replay');
+    slow.appendChild(el('span', null, '🐢'));
+    slow.appendChild(el('span', null, 'לאט'));
+    slow.onclick = () => { Voice.sfx.pop(); Voice.speak(text, { rate: 0.5 }); };
+
+    const next = el('button', 'next-btn', 'הבא ➜');
+    next.onclick = () => { Voice.stop(); advance(); };
+
+    foot.appendChild(again);
+    foot.appendChild(slow);
+    foot.appendChild(next);
+    return { again, slow, next };
   }
 
-  function continueBtn(label) {
-    const b = el('button', 'hint-btn', label || 'הבא ➜');
-    b.onclick = () => { Voice.stop(); advance(); };
-    $('play-foot').innerHTML = '';
-    $('play-foot').appendChild(b);
-    return b;
+  /* Say it once on arrival, then leave it under his thumb. */
+  function speakAndOffer(text, note) {
+    Voice.speak(text, { rate: 0.85 });
+    return replayBar(text, note);
   }
 
   /* ---------- game 1: build the sentence ---------- */
@@ -225,10 +241,10 @@
       line.appendChild(reveal);
       bank.innerHTML = '';
       if (clean) { Voice.sfx.good(); sparkleAt(line, 12); }
-      $('play-foot').innerHTML = '';
-      $('play-foot').appendChild(el('div', 'mic-status',
-        pay ? '+' + pay + ' 🏆' : ''));
-      speakThen(q.en, advance);
+      // the sentence itself is a replay button too — the obvious thing to tap
+      reveal.classList.add('tappable');
+      reveal.onclick = () => { Voice.sfx.pop(); Voice.speak(q.en, { rate: 0.85 }); };
+      speakAndOffer(q.en, pay ? '+' + pay + ' 🏆' : '');
     }
 
     /* The hint ladder: show which word is next, then say the whole sentence,
@@ -273,10 +289,12 @@
         });
         if (ok) { Voice.sfx.good(); sparkleAt(b, 10); }
         else Voice.sfx.oops();
-        $('play-foot').innerHTML = '';
-        $('play-foot').appendChild(el('div', 'mic-status',
-          ok ? (pay ? '+' + pay + ' 🏆' : '') : 'זה מה שאומרים 👇'));
-        speakThen(q.en, advance);
+        buttons.forEach(other => {
+          if (other.textContent !== q.en) return;
+          other.classList.add('tappable');
+          other.onclick = () => { Voice.sfx.pop(); Voice.speak(q.en, { rate: 0.85 }); };
+        });
+        speakAndOffer(q.en, ok ? (pay ? '+' + pay + ' 🏆' : '') : 'זה מה שאומרים ☝');
       };
       box.appendChild(b);
       return b;
@@ -333,7 +351,7 @@
         status.textContent = '🎉 מעולה!' + (pay ? '  +' + pay + ' 🏆' : '');
         Voice.sfx.win();
         sparkleAt(card, 16);
-        setTimeout(advance, 1500);
+        replayBar(q.en, pay ? '+' + pay + ' 🏆' : '');
         return;
       }
 
@@ -347,8 +365,8 @@
         busy = true;
         en.classList.remove('veiled');
         Engine.answer(q, false, false);
-        status.textContent = 'יופי שניסית! 💪';
-        speakThen(q.en, advance);
+        status.textContent = 'יופי שניסית! 💪 שמע אותו כמה פעמים';
+        speakAndOffer(q.en, '');
       }
     }
 
@@ -362,7 +380,7 @@
       session = Speech.listen(q.en, { done: settle });
     };
 
-    const skip = el('button', 'skip-btn', 'דלג ➜');
+    const skip = el('button', 'next-btn', 'דלג ➜');
     skip.onclick = () => {
       if (session) session.stop();
       Voice.stop();

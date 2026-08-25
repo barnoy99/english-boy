@@ -2,13 +2,16 @@
    Nothing smaller than 44px is tappable and there are no hover-only
    affordances, because there is no mouse on the device this runs on. */
 
+/* Deep electric blue, on purpose: Abigail's app is teal and Eliya's is
+   violet, and the first version of this one came out close enough to Eliya's
+   that he asked for his own. Nothing in here is purple. */
 :root {
-  --bg1:#141130; --bg2:#2c1f6b; --bg3:#5b2ea8;
-  --card:#ffffff; --ink:#171334; --muted:#6f6a99;
-  --good:#2fd07a; --bad:#ff5c72; --gold:#ffc02e; --neon:#31e1ff;
-  --tile:#f3f1ff; --tile-ink:#2a2360;
-  --shadow:0 7px 0 rgba(6,3,28,.45);
-  --shadow-sm:0 4px 0 rgba(6,3,28,.45);
+  --bg1:#020b1e; --bg2:#0a3170; --bg3:#1273e6;
+  --card:#ffffff; --ink:#0c2043; --muted:#5c7398;
+  --good:#2fd07a; --bad:#ff5c72; --gold:#ffc02e; --neon:#38e1ff;
+  --tile:#e8f1ff; --tile-ink:#0e2c5c;
+  --shadow:0 7px 0 rgba(1,8,24,.5);
+  --shadow-sm:0 4px 0 rgba(1,8,24,.5);
   --r:22px;
   --ui:'Rubik','Heebo','Noto Sans Hebrew',Arial,sans-serif;
   --en:'Baloo 2','Rubik',Arial,sans-serif;
@@ -19,7 +22,7 @@
 html, body {
   margin:0; height:100%;
   font-family:var(--ui); color:#fff;
-  background:radial-gradient(120% 90% at 50% 0%, var(--bg3) 0%, var(--bg2) 45%, var(--bg1) 100%);
+  background:radial-gradient(125% 95% at 50% -5%, var(--bg3) 0%, var(--bg2) 42%, var(--bg1) 100%);
   user-select:none; -webkit-user-select:none;
   touch-action:manipulation;
   overflow:hidden;
@@ -60,7 +63,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
   margin:6px 0 2px; font-size:clamp(18px,5vw,23px); font-weight:700;
   text-align:center; flex:none;
 }
-.sub { margin:0 0 10px; text-align:center; color:#c9c2ff; font-size:15px; flex:none; }
+.sub { margin:0 0 10px; text-align:center; color:#bcd6f7; font-size:15px; flex:none; }
 
 .banner {
   background:rgba(255,255,255,.14); border-radius:16px; padding:10px 14px;
@@ -80,7 +83,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 .bar { display:block; height:8px; border-radius:999px; background:rgba(0,0,0,.3); margin-top:4px; overflow:hidden; }
 .bar > i { display:block; height:100%; border-radius:999px;
            background:linear-gradient(90deg, var(--gold), #ffe08a); }
-.rank-next { font-size:13px; color:#d8d2ff; white-space:nowrap; }
+.rank-next { font-size:13px; color:#bcd6f7; white-space:nowrap; }
 
 .hero { flex:1; display:flex; flex-direction:column; align-items:center;
         justify-content:center; gap:8px; min-height:150px; padding:8px 0; }
@@ -118,7 +121,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
   box-shadow:var(--shadow-sm); font-weight:900; font-size:19px;
 }
 .mission-cta:active { transform:translateY(3px); box-shadow:none; }
-.mission-cta.done { background:linear-gradient(180deg,#d8d2ff,#b7aeff); color:#2a2360; }
+.mission-cta.done { background:linear-gradient(180deg,#b9d3f0,#8fb4dd); color:#0c2043; }
 .mission-count { margin-inline-start:auto; font-size:15px; }
 
 .mode-row { display:flex; gap:8px; }
@@ -143,7 +146,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 /* ---------- play body ---------- */
 
 .play-body { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
-.play-foot { flex:none; display:flex; gap:10px; justify-content:center;
+.play-foot { flex:none; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
              padding-top:10px; min-height:56px; align-items:center; }
 
 .prompt {
@@ -151,7 +154,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
   padding:18px 16px; text-align:center;
   font-size:clamp(20px,5.6vw,26px); font-weight:700; line-height:1.45;
 }
-.prompt.sit { font-size:clamp(17px,4.8vw,21px); font-weight:500; color:#efecff; }
+.prompt.sit { font-size:clamp(17px,4.8vw,21px); font-weight:500; color:#eaf3ff; }
 
 /* the answer line — one dash per word, filled as he taps */
 .slot-line {
@@ -176,15 +179,15 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
   background:var(--tile); color:var(--tile-ink);
   border-radius:12px; padding:8px 13px; height:42px;
   font-size:clamp(17px,4.6vw,21px); font-weight:700; line-height:1.5;
-  box-shadow:0 3px 0 rgba(6,3,28,.35); white-space:nowrap;
+  box-shadow:0 3px 0 rgba(1,8,24,.4); white-space:nowrap;
 }
 .tile:active { transform:translateY(2px); box-shadow:none; }
 .tile.used { opacity:.22; pointer-events:none; }
 .tile.wrong { animation:shake .3s; background:#ffd9de; }
 .tile.hint { animation:glow 1s ease-in-out infinite; }
 @keyframes glow {
-  0%,100% { box-shadow:0 3px 0 rgba(6,3,28,.35); }
-  50% { box-shadow:0 0 0 4px var(--neon), 0 3px 0 rgba(6,3,28,.35); }
+  0%,100% { box-shadow:0 3px 0 rgba(1,8,24,.4); }
+  50% { box-shadow:0 0 0 4px var(--neon), 0 3px 0 rgba(1,8,24,.4); }
 }
 
 .bank {
@@ -214,7 +217,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
   font-weight:700; text-align:center; color:#fff;
 }
 .mic-en.veiled { filter:blur(9px); opacity:.55; }
-.mic-status { font-size:15px; color:#d8d2ff; text-align:center; min-height:22px; }
+.mic-status { font-size:15px; color:#bcd6f7; text-align:center; min-height:22px; }
 .mic-row { display:flex; gap:14px; }
 .mic-act {
   width:96px; height:96px; border-radius:50%;
@@ -237,11 +240,31 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
   direction:ltr; font-family:var(--en); text-align:center;
   font-size:clamp(19px,5vw,24px); font-weight:700; color:var(--good);
 }
-.hint-btn, .skip-btn {
+.hint-btn, .next-btn {
   background:rgba(255,255,255,.16); border-radius:999px;
   padding:12px 22px; font-size:16px; font-weight:700; min-height:48px;
 }
-.hint-btn:active, .skip-btn:active { transform:translateY(2px); }
+.hint-btn:active, .next-btn:active { transform:translateY(2px); }
+.next-btn { background:linear-gradient(180deg,#4ea2ff,var(--bg3)); box-shadow:var(--shadow-sm); }
+
+/* Hearing it again is the main thing on offer at the end of a question, so it
+   is a real button rather than a small link — and there are two, at speed and
+   slowed right down. */
+.replay {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1px; min-width:64px; min-height:56px; padding:6px 12px;
+  border-radius:18px; background:var(--tile); color:var(--tile-ink);
+  font-size:12px; font-weight:700; box-shadow:var(--shadow-sm);
+}
+.replay span:first-child { font-size:24px; line-height:1.1; }
+.replay:active { transform:translateY(3px); box-shadow:none; }
+
+.pay { width:100%; text-align:center; font-size:15px; font-weight:700;
+       color:#bcd6f7; margin-bottom:2px; }
+
+/* anything he can tap to hear again says so */
+.tappable { cursor:pointer; }
+.tappable::after { content:' 🔊'; font-size:.8em; opacity:.75; }
 
 /* ---------- mission ---------- */
 
@@ -283,7 +306,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 .stop.current { border:2px solid var(--gold); }
 .stop-mid { flex:1; }
 .stop-name { font-weight:700; font-size:17px; }
-.stop-sub { font-size:13px; color:#d8d2ff; }
+.stop-sub { font-size:13px; color:#bcd6f7; }
 .stop-at { font-weight:700; font-size:15px; white-space:nowrap; }
 .stop.equipped .stop-name::after { content:' ✓'; color:var(--good); }
 

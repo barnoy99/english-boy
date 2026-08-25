@@ -6,7 +6,7 @@ An English **speaking** app for a Hebrew-speaking ten-year-old, built so that th
 
 He already has [Word Missile](../English%20Vocabulary%20Game/README.md) for Hebrew↔English vocabulary. This app does the thing that one doesn't: **whole sentences he would really say in this house**, taught as reusable patterns rather than memorised strings, with a daily push to say three of them out loud to an actual person.
 
-Plain HTML/CSS/JS, no build step, works offline. Built for Chrome on an Android phone, portrait.
+Plain HTML/CSS/JS, no build step, works offline. Built for Chrome on an Android phone, portrait. Deep electric blue on purpose — his sisters' apps are teal and violet, and he wanted his own.
 
 ## How it works for him
 
@@ -38,7 +38,9 @@ Meeting the same frame five times is what teaches the pattern, and the pattern i
 
 **The names are his.** `{friend}`, `{sister1}`, `{sister2}` and `{book}` are filled from a profile in the parent panel — Raz, Abigail, Eliya, Harry Potter by default. Change the friend's name and every sentence that mentions him is rewritten immediately. "I'm going to Raz's house" lands differently than "I'm going to my friend's house."
 
-## Five decisions worth knowing about
+## Six decisions worth knowing about
+
+**Nothing advances by itself, and he can hear every sentence as often as he likes.** Once a question is answered the sentence is spoken once and then stays on screen with 🔊 **שוב** and 🐢 **לאט** under it — full speed and half speed — plus the sentence itself, which is tappable. It moves on only when he taps **הבא**. The first version spoke the sentence once and immediately took it away, which is the opposite of practice: repetition is how the phrase ends up in his mouth at dinner, so it is now the easiest thing on the screen to do.
 
 **He taps tiles, he does not type.** Word order is the actual problem for a Hebrew speaker — *יש לי* wants to come out as "there is to me" — and free typing turns a word-order exercise into a spelling punishment. Tiles keep the lesson and drop the tax.
 
