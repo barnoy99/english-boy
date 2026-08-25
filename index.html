@@ -41,7 +41,7 @@
   </button>
 
   <div class="hero">
-    <div id="main-char" class="char char-big"></div>
+    <div id="main-char" class="hero-figure"></div>
     <div class="hero-hello" id="hero-hello"></div>
   </div>
 
@@ -91,6 +91,17 @@
   <h2 class="play-title">המשימה של היום</h2>
   <p class="sub">שלושה משפטים להגיד היום באמת, בקול, למישהו בבית</p>
   <div id="mission-body" class="mission-body"></div>
+</section>
+
+<!-- ============ העיצוב שלי ============ -->
+<section id="screen-look" class="screen">
+  <header class="topbar">
+    <button class="back" data-back aria-label="חזרה">↩</button>
+  </header>
+  <h2 class="play-title">העיצוב שלי</h2>
+  <p class="sub">ככה אתה נראה במשחק</p>
+  <div id="look-preview" class="look-preview"></div>
+  <div id="look-controls" class="look-controls"></div>
 </section>
 
 <!-- ============ מסלול הגביעים ============ -->
@@ -144,6 +155,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="avatar.js"></script>
 <script src="audio.js"></script>
 <script src="speech.js"></script>
 <script src="engine.js"></script>

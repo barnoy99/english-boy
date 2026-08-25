@@ -1,6 +1,6 @@
 /* Service worker — lets the app open with no connection at all.
    Bump CACHE_VERSION on every deploy that changes a file. */
-var CACHE_VERSION = 'v4';
+var CACHE_VERSION = 'v5';
 var CACHE_NAME = 'english-boy-' + CACHE_VERSION;
 
 var SHELL = [
@@ -8,6 +8,7 @@ var SHELL = [
   'index.html',
   'style.css',
   'data.js',
+  'avatar.js',
   'audio.js',
   'speech.js',
   'engine.js',

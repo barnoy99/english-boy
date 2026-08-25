@@ -48,6 +48,23 @@
     sparkle(r.left + r.width / 2, r.top + r.height / 2, n);
   }
 
+  /* The two letters he holds on the home screen. Picked once per launch, so
+     there is something a little different to look at each time he opens it. */
+  const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const heldLetters = (function () {
+    const a = AZ[Math.floor(Math.random() * 26)];
+    let b = a;
+    while (b === a) b = AZ[Math.floor(Math.random() * 26)];
+    return [a, b];
+  })();
+
+  /* Him, drawn. `pose` picks the arms and the expression. */
+  function avatarNode(pose, cls) {
+    const n = el('div', 'avatar ' + (cls || ''));
+    n.innerHTML = Avatar.svg(pose, Engine.look(), { letters: heldLetters });
+    return n;
+  }
+
   /* A character is an emoji on a gradient disc — no art to license, nothing
      to download, and it still reads as a roster. */
   function charNode(c, cls) {
@@ -81,10 +98,14 @@
     $('rank-bar').style.width = (pct * 100) + '%';
     $('rank-next').textContent = nxt ? (to - t) + ' 🏆 לפרס הבא' : 'הכול נפתח!';
 
-    const main = CHARS.find(c => c.id === s.main) || CHARS[0];
+    /* He is the one on the home screen now — the emoji badge that used to sit
+       here is gone, which is what he asked for. The characters he unlocks are
+       still chosen and shown on the trophy road, so that reward still lands. */
     const box = $('main-char');
     box.innerHTML = '';
-    box.appendChild(charNode(main, 'char-big'));
+    const me = avatarNode('letters', 'avatar-hero');
+    me.onclick = () => { Voice.sfx.pop(); openLook(); };
+    box.appendChild(me);
 
     const ms = Engine.mission();
     const btn = $('btn-mission');
@@ -180,7 +201,12 @@
     const body = $('play-body');
     let hints = 0, wrong = 0, placed = 0;
 
-    body.appendChild(el('div', 'prompt', q.he));
+    /* Company while he works it out. Deliberately small — this screen also
+       has to hold the prompt, the answer line and the whole tile bank. */
+    const withMe = el('div', 'prompt-row');
+    withMe.appendChild(avatarNode('think', 'avatar-tiny'));
+    withMe.appendChild(el('div', 'prompt', q.he));
+    body.appendChild(withMe);
 
     const line = el('div', 'slot-line');
     const slots = q.answer.map(() => {
@@ -417,6 +443,8 @@
     $('play-title').textContent = 'סוף הקרב';
     $('play-foot').innerHTML = '';
 
+    body.appendChild(avatarNode(r.accuracy >= 0.6 ? 'cheer' : 'think', 'avatar-mid'));
+
     const card = el('div', 'prompt');
     card.appendChild(el('div', null, r.correct + ' מתוך ' + r.total + ' נכון (' + pct + '%)'));
     card.appendChild(el('div', null, '+' + r.gained + ' 🏆'));
@@ -528,6 +556,59 @@
 
     if (!ms.ids.length) body.appendChild(el('div', 'banner', 'אין משימה היום'));
   }
+
+  /* ---------- העיצוב שלי ---------- */
+
+  /* Four choices, no economy and nothing to unlock: this is about the avatar
+     being HIS, not about another thing to grind for. Every change repaints the
+     preview immediately, which is most of the fun. */
+  const LOOK_ROWS = [
+    { k: 'skin',  he: 'צבע עור' },
+    { k: 'hair',  he: 'צבע שיער' },
+    { k: 'shirt', he: 'חולצה' }
+  ];
+
+  function renderLook() {
+    const look = Engine.look();
+    const prev = $('look-preview');
+    prev.innerHTML = '';
+    prev.appendChild(avatarNode('wave', 'avatar-hero'));
+
+    const box = $('look-controls');
+    box.innerHTML = '';
+    LOOK_ROWS.forEach(row => {
+      box.appendChild(el('h3', 'look-label', row.he));
+      const strip = el('div', 'swatches');
+      Avatar.OPTIONS[row.k].forEach(colour => {
+        const b = el('button', 'swatch' + (look[row.k] === colour ? ' on' : ''));
+        b.style.background = colour;
+        b.onclick = () => {
+          Engine.setLook(row.k, colour);
+          Voice.sfx.pop();
+          renderLook();
+          renderHome();
+        };
+        strip.appendChild(b);
+      });
+      box.appendChild(strip);
+    });
+
+    box.appendChild(el('h3', 'look-label', 'כובע'));
+    const capRow = el('div', 'row-controls');
+    [true, false].forEach(v => {
+      const b = el('button', 'chip' + (!!look.cap === v ? ' on' : ''), v ? 'עם כובע' : 'בלי כובע');
+      b.onclick = () => {
+        Engine.setLook('cap', v);
+        Voice.sfx.pop();
+        renderLook();
+        renderHome();
+      };
+      capRow.appendChild(b);
+    });
+    box.appendChild(capRow);
+  }
+
+  function openLook() { renderLook(); show('look'); }
 
   /* ---------- the trophy road ---------- */
 

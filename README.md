@@ -38,6 +38,14 @@ Meeting the same frame five times is what teaches the pattern, and the pattern i
 
 **The names are his.** `{friend}`, `{sister1}`, `{sister2}` and `{book}` are filled from a profile in the parent panel — Raz, Abigail, Eliya, Harry Potter by default. Change the friend's name and every sentence that mentions him is rewritten immediately. "I'm going to Raz's house" lands differently than "I'm going to my friend's house."
 
+## He is in it
+
+The home screen is him — a cartoon avatar holding a letter block in each hand, drawn as vector shapes in `avatar.js`. The letters change every time he opens the app. Tapping him opens **העיצוב שלי**, where skin tone, hair colour, shirt colour and a cap are his to set; the choice syncs between his devices like any other preference.
+
+There are six poses. `letters` on the home screen, `cheer` on the battle results, and `think` beside the question while he builds a sentence. `speak`, `trophy` and `wave` are drawn and ready but not yet placed — one line each in `app.js` when a screen wants one.
+
+**No photograph of him is in this repository, and none should ever be.** The avatar was drawn from reference and is shapes and numbers; the repo is public.
+
 ## Six decisions worth knowing about
 
 **Nothing advances by itself, and he can hear every sentence as often as he likes.** Once a question is answered the sentence is spoken once and then stays on screen with 🔊 **שוב** and 🐢 **לאט** under it — full speed and half speed — plus the sentence itself, which is tappable. It moves on only when he taps **הבא**. The first version spoke the sentence once and immediately took it away, which is the opposite of practice: repetition is how the phrase ends up in his mouth at dinner, so it is now the easiest thing on the screen to do.
@@ -69,6 +77,7 @@ Long-press the faint `·` in the top corner for 0.8s.
 | File | Role |
 |---|---|
 | `data.js` | All the content: frames, slots, packs, the trophy road, the characters. Edit this, not the code. |
+| `avatar.js` | Him, as vector shapes: the parts, the six poses and the colour swatches. `window.__avatar` |
 | `engine.js` | DOM-free. Mastery, spaced repetition, question generation, battles, trophies, the mission. `window.__engine` |
 | `speech.js` | Microphone capture and the forgiving sentence grader. `window.__speech` |
 | `audio.js` | English TTS + WebAudio sound effects. `Voice` |
@@ -82,6 +91,8 @@ Long-press the faint `·` in the top corner for 0.8s.
 **The app waits for speech to finish** before moving to the next question, with a 4-second backstop in case a speech engine never reports the end. Advancing on a fixed timer cut sentences in half and the next question then talked over what was left.
 
 **Characters are emoji on a gradient disc.** Original names and colours, nothing to license and nothing to download. The format is borrowed; the characters are ours.
+
+**`node test-merge.js`** runs the merge rules over two simulated devices on a controlled clock. Run it after touching `mergeState` — including when adding any new preference, which must go in the settings branch or it will silently not follow him between devices.
 
 **Cross-device sync** shares the Le-Francais-au-Quotidien Firebase project, at `progress/englishBoy` — a sibling of that app's `progress/user1` and of Abigail's `progress/abigailEnglish`. Its rules already open that subtree, so no console change was needed and no app can reach another's data.
 

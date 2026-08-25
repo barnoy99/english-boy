@@ -34,6 +34,7 @@ const Engine = (function () {
       earned: 0,
       trophyEpoch: 0, // bumped by a deliberate reset, so a reset beats max-wins
       main: 'zap',    // the character on the home screen
+      look: null,     // his avatar: { skin, hair, shirt, cap }. null = the default
       packsOn: [],    // packs a parent opened early
       packsOff: [],   // packs a parent closed
       streak: 0,
@@ -473,6 +474,16 @@ const Engine = (function () {
     if (charOpen(id)) { s.main = id; touchSettings(); save(); }
   }
 
+  /* How his avatar looks. A preference like any other, so it rides the
+     settings timestamp and follows him between devices. */
+  function setLook(k, v) {
+    s.look = Object.assign({}, Avatar.DEFAULT, s.look || {});
+    s.look[k] = v;
+    touchSettings();
+    save();
+  }
+  function look() { return Object.assign({}, Avatar.DEFAULT, s.look || {}); }
+
   function resetTrophies() {
     s.trophyEpoch = (s.trophyEpoch || 0) + 1;
     s.earned = 0;
@@ -598,6 +609,7 @@ const Engine = (function () {
       if (r.goal !== undefined) s.goal = r.goal;
       if (r.profile) s.profile = Object.assign({}, PROFILE, r.profile);
       if (r.main && CHARS.find(c => c.id === r.main)) s.main = r.main;
+      if (r.look) s.look = r.look;
       s.settingsAt = theirSettings;
     }
     if (!charOpen(s.main)) s.main = 'zap';
@@ -667,7 +679,7 @@ const Engine = (function () {
     trophies, rank, rankAt, road, roadBetween, nextReward, charOpen, setMain,
     resetTrophies,
     mission, markSaid, confirm, todayKey,
-    report, setPack, setProfile, set,
+    report, setPack, setProfile, set, setLook, look,
     mergeState,
     setOnSave(fn) { onSave = fn; },
     setAudio(on) { audioOk = !!on; },
