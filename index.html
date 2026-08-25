@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b1740">
+<title>English Boy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Boy">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<div id="sparkles" aria-hidden="true"></div>
+
+<!-- ============ בית ============ -->
+<section id="screen-home" class="screen active">
+  <header class="topbar">
+    <button id="parent-gate" class="parent-gate" aria-label="הורים">·</button>
+    <div class="stats">
+      <span class="stat" id="stat-trophies">🏆 0</span>
+      <span class="stat" id="stat-streak">🔥 0</span>
+    </div>
+  </header>
+
+  <button id="rank-strip" class="rank-strip">
+    <span class="rank-icon" id="rank-icon">🌱</span>
+    <span class="rank-mid">
+      <span class="rank-name" id="rank-name">מתחיל</span>
+      <span class="bar"><i id="rank-bar"></i></span>
+    </span>
+    <span class="rank-next" id="rank-next"></span>
+  </button>
+
+  <div class="hero">
+    <div id="main-char" class="char char-big"></div>
+    <div class="hero-hello" id="hero-hello"></div>
+  </div>
+
+  <nav class="home-actions">
+    <button id="btn-battle" class="big-cta">
+      <span class="cta-icon">⚔️</span>
+      <span class="cta-text">קרב חדש</span>
+      <span class="cta-sub" id="cta-sub"></span>
+    </button>
+
+    <button id="btn-mission" class="mission-cta">
+      <span class="cta-icon">🎯</span>
+      <span class="cta-text">המשימה של היום</span>
+      <span class="mission-count" id="mission-count">0/3</span>
+    </button>
+
+    <div class="mode-row">
+      <button class="mode" data-mode="build"><span>🧩</span>בנה משפט</button>
+      <button class="mode" data-mode="pick"><span>💬</span>מה אומרים?</button>
+      <button class="mode" data-mode="say" id="mode-say"><span>🎤</span>תגיד את זה</button>
+    </div>
+  </nav>
+
+  <p id="no-voice" class="banner hidden">
+    🔇 אין קול באנגלית במכשיר הזה — אפשר לשחק, פשוט בלי לשמוע
+  </p>
+</section>
+
+<!-- ============ קרב ============ -->
+<section id="screen-play" class="screen">
+  <header class="topbar">
+    <button class="back" data-back aria-label="חזרה">↩</button>
+    <div id="progress" class="progress"></div>
+    <span class="stat small" id="play-trophies">🏆 0</span>
+  </header>
+  <h2 id="play-title" class="play-title"></h2>
+  <div id="play-body" class="play-body"></div>
+  <div id="play-foot" class="play-foot"></div>
+</section>
+
+<!-- ============ משימת היום ============ -->
+<section id="screen-mission" class="screen">
+  <header class="topbar">
+    <button class="back" data-back aria-label="חזרה">↩</button>
+    <div class="stats"><span class="stat" id="mission-trophies">🏆 0</span></div>
+  </header>
+  <h2 class="play-title">המשימה של היום</h2>
+  <p class="sub">שלושה משפטים להגיד היום באמת, בקול, למישהו בבית</p>
+  <div id="mission-body" class="mission-body"></div>
+</section>
+
+<!-- ============ מסלול הגביעים ============ -->
+<section id="screen-road" class="screen">
+  <header class="topbar">
+    <button class="back" data-back aria-label="חזרה">↩</button>
+    <div class="stats"><span class="stat" id="road-trophies">🏆 0</span></div>
+  </header>
+  <h2 class="play-title">מסלול הגביעים</h2>
+  <div id="road-body" class="road"></div>
+</section>
+
+<!-- ============ חגיגה ============ -->
+<div id="celebrate" class="overlay hidden">
+  <div class="card celebrate-card">
+    <div id="celebrate-icon" class="gift">🎉</div>
+    <div id="celebrate-text" class="celebrate-text"></div>
+    <div id="celebrate-note" class="note hidden"></div>
+    <button id="celebrate-ok" class="primary">➜</button>
+  </div>
+</div>
+
+<!-- ============ הורים ============ -->
+<div id="parent" class="overlay hidden">
+  <div class="card parent-card">
+    <h2>מסך הורים</h2>
+    <div id="parent-voice" class="parent-note"></div>
+    <div id="parent-sync" class="parent-note"></div>
+
+    <h3>העולם שלו <small>(השמות שמופיעים במשפטים)</small></h3>
+    <div id="parent-profile" class="profile-grid"></div>
+
+    <h3>חבילות משפטים</h3>
+    <div id="parent-packs" class="toggle-grid"></div>
+
+    <h3>אורך קרב</h3>
+    <div id="parent-goal" class="row-controls"></div>
+
+    <h3>מיקרופון</h3>
+    <div id="parent-mic" class="row-controls"></div>
+
+    <h3>שליטה <small>(החלש ביותר קודם)</small></h3>
+    <div id="parent-mastery" class="mastery-list"></div>
+
+    <div class="parent-actions">
+      <button id="parent-close" class="primary">סגירה</button>
+      <button id="parent-trophies" class="warn">איפוס גביעים</button>
+      <button id="parent-reset" class="danger">איפוס הכל</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="speech.js"></script>
+<script src="engine.js"></script>
+<!-- optional: cross-device sync. If these fail to load the app runs locally. -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+<script>
+  // offline support; harmless if the browser has no service workers
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
