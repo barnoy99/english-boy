@@ -463,10 +463,15 @@
       card.appendChild(el('div', 'm-he', item.he));
       card.appendChild(el('div', 'm-en', item.en));
 
+      /* This is the card he rehearses from before saying it to a person, so
+         both speeds belong here as much as anywhere. */
       const row = el('div', 'm-row');
       const hear = el('button', 'm-listen', '🔊');
       hear.onclick = () => { Voice.unlock(); Voice.speak(item.en, { rate: 0.8 }); };
       row.appendChild(hear);
+      const slow = el('button', 'm-listen', '🐢');
+      slow.onclick = () => { Voice.unlock(); Voice.speak(item.en, { rate: 0.5 }); };
+      row.appendChild(slow);
 
       const act = el('button', 'm-act' + (done ? ' ok' : said ? ' said' : ''),
                      done ? 'אושר ✓' : said ? 'ממתין לאישור…' : 'אמרתי!');

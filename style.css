@@ -285,7 +285,7 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 }
 .m-act.said { background:var(--gold); color:#3a2600; }
 .m-act.ok   { background:var(--good); color:#053a20; }
-.m-listen { width:52px; flex:none; font-size:24px; background:var(--tile); border-radius:14px; }
+.m-listen { width:48px; flex:none; font-size:22px; background:var(--tile); border-radius:14px; min-height:48px; }
 .m-confirm {
   width:60px; flex:none; min-height:48px; border-radius:14px;
   background:#e9e5ff; color:var(--tile-ink); font-size:12px; font-weight:700;
